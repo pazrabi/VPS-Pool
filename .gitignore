@@ -1,0 +1,16 @@
+__pycache__/
+*.sqlite3*
+*.db
+*.db-*
+.env
+.env.*
+inventory.json
+access.json
+telegram.json
+*.cred
+*.key
+*.pem
+id_ed25519
+id_rsa
+metrics-key
+known_hosts

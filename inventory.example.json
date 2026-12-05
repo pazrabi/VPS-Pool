@@ -1,0 +1,7 @@
+{
+  "example-vps": {
+    "name": "Тестовый VPS",
+    "address": "192.0.2.10",
+    "monthlyCostCents": 250
+  }
+}

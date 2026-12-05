@@ -1,0 +1,18 @@
+[Unit]
+Description=VPS Pool API and monitoring
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/vps-pool/server_pool.py --database /var/lib/molokohub-servers/payments.sqlite3 --inventory %d/inventory.json --telegram-config %d/telegram.json --access-config %d/access.json --probe-key %d/metrics-key --probe-hosts %d/known_hosts
+DynamicUser=yes
+StateDirectory=molokohub-servers
+LoadCredential=inventory.json:/etc/molokohub-servers/inventory.json
+LoadCredential=telegram.json:/etc/molokohub-servers/telegram.json
+LoadCredentialEncrypted=access.json:/etc/molokohub-servers/access.cred
+LoadCredential=metrics-key:/etc/molokohub-servers/metrics-key
+LoadCredential=known_hosts:/etc/molokohub-servers/known_hosts
+UMask=0077
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

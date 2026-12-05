@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS Pool</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="servers" aria-labelledby="servers-title">
+  <div class="servers-page">
+    <header class="servers-header">
+      <h1 id="servers-title">VPS Pool</h1>
+      <button id="servers-refresh" class="servers-button" type="button">Проверить сейчас</button>
+    </header>
+    <div id="servers-message" class="servers-message" role="status" hidden></div>
+    <dl class="servers-counters" hidden>
+      <div><dt>Всего серверов</dt><dd id="servers-total">—</dd></div>
+      <div><dt>SSH доступен</dt><dd id="servers-up">—</dd></div>
+      <div><dt>SSH недоступен</dt><dd id="servers-down">—</dd></div>
+      <div><dt id="servers-cost-label">Всего в месяц</dt><dd id="servers-cost">—</dd></div>
+    </dl>
+    <div class="servers-list-header" hidden>
+      <h2>Серверы</h2>
+      <p id="servers-checked" role="status"></p>
+    </div>
+    <div id="servers-list" class="servers-grid"></div>
+  </div>
+</main>
+<template id="server-card">
+  <article class="server-card">
+    <header class="server-card-header">
+      <h3></h3>
+      <span class="server-pill" data-state="idle">Ожидает проверки</span>
+    </header>
+    <div class="server-metrics">
+      <div class="server-metric" data-resource="memory">
+        <div><span>Оперативная память</span><output>Нет данных</output></div>
+        <progress value="0" max="100" aria-label="Заполнение оперативной памяти"></progress>
+      </div>
+      <div class="server-metric" data-resource="disk">
+        <div><span>Системный диск</span><output>Нет данных</output></div>
+        <progress value="0" max="100" aria-label="Заполнение системного диска"></progress>
+      </div>
+      <div class="server-metric" data-resource="traffic">
+        <div><span>Трафик за период</span><output>Нет данных</output></div>
+        <progress value="0" max="100" aria-label="Расход лимита трафика"></progress>
+      </div>
+      <p class="server-metrics-note" hidden></p>
+    </div>
+    <div class="server-payment">
+      <div class="server-billing" aria-live="polite">
+        <div class="server-billing-date">
+          <span>Следующая оплата</span>
+          <strong class="server-payment-date">—</strong>
+        </div>
+        <div class="server-billing-cost">
+          <span class="server-payment-status" hidden></span>
+          <strong class="server-monthly-cost"></strong>
+        </div>
+      </div>
+      <div class="server-created" hidden>
+        <span>Дата создания</span>
+        <time></time>
+      </div>
+      <form class="server-creation-form">
+        <label>
+          <span>Дата создания</span>
+          <input type="date" min="0001-01-01" required>
+        </label>
+        <button class="servers-button" type="submit" disabled>Сохранить</button>
+        <p class="server-payment-feedback" role="status" hidden></p>
+      </form>
+    </div>
+    <details class="server-details">
+      <summary>Подробнее</summary>
+      <dl class="server-access">
+        <div><dt>IP-адрес</dt><dd><code class="server-ip"></code></dd></div>
+        <div><dt>Логин</dt><dd><code>root</code></dd></div>
+        <div class="server-password-row">
+          <dt>Пароль</dt>
+          <dd><code class="server-password">••••••••</code><button class="servers-button server-reveal" type="button">Показать</button></dd>
+        </div>
+      </dl>
+      <p class="server-password-message" role="status" hidden></p>
+      <form class="server-traffic-form">
+        <label>Лимит трафика, ГБ <input name="limit" type="number" min="1" max="1000000000" placeholder="Не задан"></label>
+        <p class="server-traffic-period"></p>
+        <button class="servers-button" type="submit" disabled>Сохранить лимит</button>
+        <p class="server-traffic-message" role="status" hidden></p>
+      </form>
+    </details>
+  </article>
+</template>
+<script type="module" src="servers.js"></script>
+</body>
+</html>
